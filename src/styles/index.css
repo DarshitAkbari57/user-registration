@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans text-brand-navy antialiased bg-brand-soft-bg;
+  }
+  input, button, select, textarea {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full rounded-md border border-brand-input-border bg-white px-3 py-2.5 text-sm text-brand-navy placeholder:text-gray-400 focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition;
+  }
+  .input-error {
+    @apply border-brand-error focus:border-brand-error focus:ring-brand-error/10;
+  }
+  .label-base {
+    @apply block text-[11px] font-semibold uppercase tracking-wide text-brand-navy mb-1;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-brand-coral px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-coral-dark focus:outline-none focus:ring-2 focus:ring-brand-coral/40 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed transition;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border border-brand-coral px-5 py-2.5 text-sm font-semibold text-brand-coral hover:bg-brand-coral/5 transition;
+  }
+  .card-shell {
+    @apply bg-white rounded-card shadow-card p-8 w-full;
+  }
+}
+
+/* react-datepicker minor overrides */
+.react-datepicker-wrapper { width: 100%; }
+.react-datepicker__input-container input { width: 100%; }
